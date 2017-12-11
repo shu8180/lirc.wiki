@@ -31,4 +31,104 @@
 　　　<http://akizukidenshi.com/catalog/g/gP-00288/>  
 　　　<http://akizukidenshi.com/catalog/g/gC-08933/>  
 　14. ダイソー クリアケース  
-* 
+
+*インストール  
+ ※Raspbian Stretchを使用  
+　$ sudo apt-get update  
+　$ sudo apt-get -y install vim
+
+　lircをインストール  
+　$ sudo apt-get -y install lirc  
+
+　/etc/lirc/lirc_options.confファイルを編集  
+　$ sudo vi /etc/lirc/lirc_options.conf  
+  driver = default  
+　device = /dev/lirc0
+
+　/boot/config.txtを編集して、dtoverlay行を追加  
+　$ sudo vi /boot/config.txt  
+　dtoverlay=lirc-rpi:gpio_out_pin=3,gpio_in_pin=2,gpio_in_pull=up  
+
+　一旦、再起動  
+　$ sudo reboot
+
+　lircd stopで lircdを停止する。  
+　$ sudo service lircd stop  
+
+　リモコン受信の動作確認  
+　$ mode2 -d /dev/lirc0  
+
+　リモコンの内容を記憶させる（赤外線学習内容の confファイルを全自動で生成してくれる）  
+　$ irrecord -n -d /dev/lirc0  
+> Using driver devinput on device /dev/lirc0
+> 
+> irrecord -  application for recording IR-codes for usage with lirc
+> Copyright (C) 1998,1999 Christoph Bartelmus(lirc@bartelmus.de)
+> 
+> 　～～～　省略　～～～
+> 　～～～　省略　～～～
+> 
+> Press RETURN to continue. ← ここでリターンキーを押す
+> 
+> Usually you should not create a new config file for devinput
+> 　～～～　省略　～～～
+> Press RETURN to continue. ← ここでリターンキーを押す
+> 
+> 　外来ノイズ信号の有無をチェックするので何もしないで待つ。
+> Checking for ambient light  creating too much disturbances.
+> Please don't press any buttons, just wait a few seconds...
+> 
+> No significant noise (received 0 bytes)
+> 　外来ノイズ信号の有無をチェックするので何もしないで待つ。
+> 
+> Enter name of remote (only ascii, no spaces) : dvd ← リモコンの名前を入力する> （例：dvd）
+> ※ dvd.lircd.confのファイル名で赤外線リモコン信号を学習した内容が記録される
+> 
+> Using dvd.lircd.conf as output filename
+> 
+> Now start pressing buttons on your remote control.
+> 
+> It is very important that you press many different buttons randomly
+> and hold them down for approximately one second. Each button should
+> generate at least one dot but never more than ten dots of output.
+> Don't stop pressing buttons until two lines of dots (2x80) have
+> been generated.
+> 直訳：
+> ・リモコンのボタンを１秒程度押して。
+> ・ドットが１個以上で 10個を超えない様に。
+> ・いろんなボタンを押して。
+> ・ドットが 2行になるまでボタンを押して。
+> 
+> Press RETURN now to start recording. ← ここでリターンキーを押す
+> 
+> （学習したいリモコンのボタンを下記の要領で押す。）
+> ・リモコンのボタンを１秒程度押して。
+> ・ドットが１個以上で 10個を超えない様に。
+> ・いろんなボタンを押して。
+> ・ドットが 2行になるまでボタンを押して。
+> リモコンのボタンを押す度にドットが表示される。
+> 
+> Got gap (108559 us)}
+> 
+> Please keep on pressing buttons like described above.
+> （学習したいリモコンのボタンを同じ要領で押す。）
+> リモコンのボタンを押す度にドットが表示される。
+> 
+> Please enter the name for the next button (press <ENTER> to finish recording)
+> VOLP（学習したいリモコンのボタンの名前を入力する。例：VOLPで音量プラス）
+> 
+> Now hold down button "VOLP".
+> （音量プラスボタンを押す。）
+> 
+> Please enter the name for the next button (press <ENTER> to finish recording)
+> VOLM（学習したいリモコンのボタンの名前を入力する。例：VOLMで音量マイナス）
+> 
+> Now hold down button "VOLM".
+> （音量マイナスボタンを押す。）
+> 
+> Please enter the name for the next button (press <ENTER> to finish recording)
+> （リターンキーを押すと学習終了）
+> 
+> Successfully written config file dvd.lircd.conf
+
+　

@@ -1,5 +1,9 @@
 * 画像  
-　
+　![本体](https://github.com/shu8180/lirc/blob/master/images/%E6%9C%AC%E4%BD%93%EF%BC%91.JPG)  
+
+　![内部](https://github.com/shu8180/lirc/blob/master/images/%E6%9C%AC%E4%BD%93%EF%BC%92.JPG)  
+
+　![内部を斜めから](https://github.com/shu8180/lirc/blob/master/images/%E6%9C%AC%E4%BD%93%EF%BC%93.JPG)
 
 * 参考サイト  
 　Raspbian Stretchで LIRC機能を使った学習リモコン、赤外線リモコンを動かす方法  

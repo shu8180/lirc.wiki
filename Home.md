@@ -1,3 +1,6 @@
+* 画像  
+　
+
 * 参考サイト  
 　Raspbian Stretchで LIRC機能を使った学習リモコン、赤外線リモコンを動かす方法  
 　<http://www.neko.ne.jp/~freewing/raspberry_pi/raspberry_pi_stretch_lirc_ir_remote_control_2017/>  
@@ -130,5 +133,26 @@
 > （リターンキーを押すと学習終了）
 > 
 > Successfully written config file dvd.lircd.conf
+
+　リモコンの定義ファイルを /etc/lirc/lircd.conf.d/にコピーする  
+　$ sudo cp dvd.lircd.conf /etc/lirc/lircd.conf.d/  
+
+　LIRCサービスを再起動  
+　$ sudo service lircd restart  
+
+　リモコンの定義内容を確認する  
+　$ irsend LIST "" ""  
+　　devinputが 2個有ると駄目なので devinput.lircd.confファイルを削除する  
+　　$ sudo rm /etc/lirc/lircd.conf.d/devinput.lircd.conf  
+　　LIRCサービスを再起動  
+　　$ sudo service lircd restart
+
+　リモコンの定義内容を確認する  
+　$ irsend LIST dvd ""  
+
+　リモコンの内容を送信する  
+　$ irsend SEND_ONCE dvd VOLP
+
+
 
 　

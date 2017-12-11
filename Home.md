@@ -1,4 +1,4 @@
-* 参考サイト
+* 参考サイト  
 　Raspbian Stretchで LIRC機能を使った学習リモコン、赤外線リモコンを動かす方法  
 　<http://www.neko.ne.jp/~freewing/raspberry_pi/raspberry_pi_stretch_lirc_ir_remote_control_2017/>  
 　　「● Raspberry Pi3の GPIO端子の LIRC機能を有効化して リモコン送受信をしてみるテスト  

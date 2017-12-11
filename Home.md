@@ -156,5 +156,11 @@
 　$ irsend SEND_ONCE dvd VOLP
 
 
+* WebIOpiインストール  
+　参考サイト  
+　<https://qiita.com/caad1229/items/eac59fc5615ff5701e86>  
 
+　* インストール  
+　　$ sudo apt-get install python3-dev python3-pip  
+　　
 　

@@ -37,7 +37,7 @@
 　　　<http://akizukidenshi.com/catalog/g/gC-08933/>  
 　14. ダイソー クリアケース  
 
-*インストール  
+* インストール  
  ※Raspbian Stretchを使用  
 　$ sudo apt-get update  
 　$ sudo apt-get -y install vim

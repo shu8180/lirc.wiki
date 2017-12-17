@@ -163,4 +163,6 @@
 　* インストール  
 　　$ sudo apt-get install python3-dev python3-pip  
 　　
-　
+　root@raspberrypi:/usr/local/lib/python3.5/dist-packages/WebIOPi-0.7.1-py3.5-linux-armv6l.egg/webiopi/protocols# vi http.py
+　208行目
+
